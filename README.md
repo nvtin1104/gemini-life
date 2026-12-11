@@ -1,5 +1,7 @@
 # Gemini Life
 
+[Sao chép toàn bộ README](https://github.com/nvtin1104/gemini-life/blob/main/README.md?plain=1) · Trong chế độ xem tệp, bấm **Copy raw contents** (biểu tượng hai tờ giấy cạnh nút **Raw**) để sao chép toàn bộ Markdown.
+
 Dùng Gemini để ghi chi tiêu vào Google Sheets, gom việc từ Google Keep và nhận bản tổng hợp theo lịch. Google Drive giữ bảng tính và tài liệu hướng dẫn. NotebookLM lưu các quy trình đã kiểm thử để Gemini có thể tra cứu và áp dụng lại.
 
 [Đến phần chỉ dẫn cho Gemini](#chỉ-dẫn-cho-gemini). Trên GitHub, rê chuột vào từng khối prompt rồi bấm biểu tượng sao chép ở góc trên bên phải.
