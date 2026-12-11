@@ -2,6 +2,8 @@
 
 Dùng Gemini để ghi chi tiêu vào Google Sheets, gom việc từ Google Keep và nhận bản tổng hợp theo lịch. Google Drive giữ bảng tính và tài liệu hướng dẫn. NotebookLM lưu các quy trình đã kiểm thử để Gemini có thể tra cứu và áp dụng lại.
 
+[Đến phần chỉ dẫn cho Gemini](#chỉ-dẫn-cho-gemini). Trên GitHub, rê chuột vào từng khối prompt rồi bấm biểu tượng sao chép ở góc trên bên phải.
+
 ## 1. Kết nối Google Workspace
 
 1. Mở [Gemini](https://gemini.google.com/) bằng tài khoản Google đang dùng cho Drive, Sheets, Calendar, Tasks và Keep.
@@ -20,7 +22,9 @@ Thay các giá trị trong ngoặc vuông bằng thông tin thật trước khi 
 
 Prompt ghi chi tiêu mẫu:
 
-> Dùng @Google Workspace đọc [URL_DOC] và kiểm tra tab Giao dịch trong [URL_SHEET]. Ghi khoản chi ăn trưa 65.000 VND ngày 11/12/2026, nhóm Ăn uống, nguồn Nhập tay. Kiểm tra trùng trước khi ghi. Nếu lượt chat này không ghi được vào Sheet, trả một dòng TSV theo đúng thứ tự cột để mình dán vào cuối tab.
+```text
+Dùng @Google Workspace đọc [URL_DOC] và kiểm tra tab Giao dịch trong [URL_SHEET]. Ghi khoản chi ăn trưa 65.000 VND ngày 11/12/2026, nhóm Ăn uống, nguồn Nhập tay. Kiểm tra trùng trước khi ghi. Nếu lượt chat này không ghi được vào Sheet, trả một dòng TSV theo đúng thứ tự cột để mình dán vào cuối tab.
+```
 
 Nếu có **Ask Gemini** trong Google Sheets, có thể mở đúng tệp, yêu cầu chèn dòng tại tab đích, rồi kiểm tra ô đã cập nhật. Nếu thao tác từ Gemini web, mở lại bảng để xác nhận giao dịch xuất hiện đúng một lần. [Gemini trong Google Sheets](https://support.google.com/docs/answer/14356410)
 
@@ -37,17 +41,23 @@ Tạo ghi chú Keep tên `Hộp thư Gemini Life`. Ghi mỗi việc hoặc kho�
 
 **Nhắc một việc trong Tasks**
 
-> Dùng @Google Workspace tạo Google Task “Thanh toán tiền điện” vào [NGÀY] lúc 19:00 theo giờ Việt Nam. Đối chiếu tab Việc cần làm và các task hiện có trước khi tạo. Sau khi tạo, trả lại tiêu đề và thời điểm thực tế. Nếu công cụ chỉ lưu được ngày, báo rõ để mình đặt giờ trong Tasks.
+```text
+Dùng @Google Workspace tạo Google Task “Thanh toán tiền điện” vào [NGÀY] lúc 19:00 theo giờ Việt Nam. Đối chiếu tab Việc cần làm và các task hiện có trước khi tạo. Sau khi tạo, trả lại tiêu đề và thời điểm thực tế. Nếu công cụ chỉ lưu được ngày, báo rõ để mình đặt giờ trong Tasks.
+```
 
 **Chặn giờ trong Calendar**
 
-> Dùng @Google Workspace tạo sự kiện “Chốt chi tiêu tuần” trên lịch [TÊN_LỊCH], từ 20:00 đến 20:30 ngày [NGÀY] theo giờ Việt Nam. Thêm [URL_SHEET] vào mô tả và đặt thông báo trước 10 phút nếu công cụ hỗ trợ. Trả lại liên kết sự kiện nếu có.
+```text
+Dùng @Google Workspace tạo sự kiện “Chốt chi tiêu tuần” trên lịch [TÊN_LỊCH], từ 20:00 đến 20:30 ngày [NGÀY] theo giờ Việt Nam. Thêm [URL_SHEET] vào mô tả và đặt thông báo trước 10 phút nếu công cụ hỗ trợ. Trả lại liên kết sự kiện nếu có.
+```
 
 Mở Tasks hoặc Calendar để kiểm tra đúng ngày, giờ và cài đặt thông báo. Sau khi kiểm tra, cập nhật dòng tương ứng ở tab `Việc cần làm`. [Thao tác Google Workspace từ Gemini](https://support.google.com/gemini/answer/15229592)
 
 **Lên lịch bản tổng hợp trong Gemini**
 
-> Tạo lịch Gemini chạy hằng ngày lúc 07:30 theo giờ Việt Nam. Dùng @Google Workspace và quy trình tại [URL_DOC]. Tóm tắt lịch hôm nay trên [TÊN_LỊCH], việc đến hạn hoặc quá hạn ở Google Tasks và tab Việc cần làm trong [URL_SHEET], mục mới cần xử lý trong ghi chú Keep “Hộp thư Gemini Life” và tổng chi hôm qua từ tab Giao dịch. Đối chiếu các mục có cùng liên kết hoặc ID để tránh liệt kê hai lần. Ghi rõ nguồn nào không đọc được và chỉ gửi bản tổng hợp.
+```text
+Tạo lịch Gemini chạy hằng ngày lúc 07:30 theo giờ Việt Nam. Dùng @Google Workspace và quy trình tại [URL_DOC]. Tóm tắt lịch hôm nay trên [TÊN_LỊCH], việc đến hạn hoặc quá hạn ở Google Tasks và tab Việc cần làm trong [URL_SHEET], mục mới cần xử lý trong ghi chú Keep “Hộp thư Gemini Life” và tổng chi hôm qua từ tab Giao dịch. Đối chiếu các mục có cùng liên kết hoặc ID để tránh liệt kê hai lần. Ghi rõ nguồn nào không đọc được và chỉ gửi bản tổng hợp.
+```
 
 Chạy thử nội dung tổng hợp trong chat trước. Sau khi Gemini báo đã tạo, mở mục **Scheduled** hoặc **Scheduled actions**, kiểm tra lịch đang bật và xem lần chạy đầu có đọc được từng nguồn hay không. Kiểm tra quyền thông báo của ứng dụng Gemini trên điện thoại. Nếu tài khoản không có tính năng đặt lịch, tạo một Google Task lặp hằng ngày chứa prompt để mở Gemini và chạy thủ công. [Quản lý lịch và thông báo trong Gemini](https://support.google.com/gemini/answer/16316416)
 
